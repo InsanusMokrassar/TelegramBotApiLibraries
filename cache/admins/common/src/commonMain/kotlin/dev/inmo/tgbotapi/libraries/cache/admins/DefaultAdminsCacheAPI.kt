@@ -5,7 +5,7 @@ import dev.inmo.tgbotapi.bot.TelegramBot
 import dev.inmo.tgbotapi.extensions.api.bot.getMe
 import dev.inmo.tgbotapi.extensions.api.chat.members.getChatMember
 import dev.inmo.tgbotapi.types.*
-import dev.inmo.tgbotapi.types.chat.ExtendedBot
+import dev.inmo.tgbotapi.types.chat.BotFullInfo
 import dev.inmo.tgbotapi.types.chat.member.AdministratorChatMember
 import dev.inmo.tgbotapi.types.message.abstracts.*
 import korlibs.time.seconds
@@ -23,8 +23,8 @@ class DefaultAdminsCacheAPI(
     private val repo: DefaultAdminsCacheAPIRepo,
     private val settingsAPI: AdminsCacheSettingsAPI
 ) : AdminsCacheAPI {
-    private lateinit var botInfo: ExtendedBot
-    private suspend fun getBotInfo(): ExtendedBot = try {
+    private lateinit var botInfo: BotFullInfo
+    private suspend fun getBotInfo(): BotFullInfo = try {
         botInfo
     } catch (e: Throwable) {
         bot.getMe().also { botInfo = it }
