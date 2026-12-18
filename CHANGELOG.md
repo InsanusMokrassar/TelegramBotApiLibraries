@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.34.0
+
+* `Kotlin`: `2.4.21` -> `2.5.0`
+* `Serialization`: `1.11.0` -> `1.13.0`
+* `MicroUtils`: `0.32.0` -> `0.33.2`
+* `Exposed`: `1.5.1` -> `1.6.2`
+* `Dokka`: `2.2.0` -> `2.3.1`
+* `TgBotAPI`: `37.1.0` -> `38.1.0`
+* `PlaguBot`: `14.0.0` -> `15.0.0`
+* Adapt admin cache bot information to `BotFullInfo`.
+* Add `https://repo.kotlin.link` to dependency repositories.
+
 ## 0.33.0
 
 * `Kotlin`: `2.4.21`

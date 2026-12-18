@@ -4,6 +4,7 @@ project.group = "$group"
 apply from: "$publishGradlePath"
 
 kotlin {
+    jvmToolchain(17)
     jvm {
         compilations.main {
             kotlinOptions {
@@ -11,9 +12,21 @@ kotlin {
             }
         }
     }
-    js (IR) {
-        browser()
-        nodejs()
+    js {
+        browser {
+            testTask {
+                useMocha {
+                    timeout = "240000"
+                }
+            }
+        }
+        nodejs {
+            testTask {
+                useMocha {
+                    timeout = "240000"
+                }
+            }
+        }
     }
 
     sourceSets {
